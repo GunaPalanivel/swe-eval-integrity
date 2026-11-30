@@ -33,3 +33,5 @@ jobs:
         run: python studies/scoring-unit/reproduce.py
       - name: Distinguish a successful collector from a complete batch
         run: python studies/incomplete-run/reproduce.py
+      - name: Bound an unfinished cohort under both scoring rules
+        run: python studies/early-stop-bounds/reproduce.py

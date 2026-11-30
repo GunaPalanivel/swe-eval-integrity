@@ -13,6 +13,7 @@ python -m unittest discover -s tests -v
 python studies/reward-reconstruction/reproduce.py
 python studies/scoring-unit/reproduce.py
 python studies/incomplete-run/reproduce.py
+python studies/early-stop-bounds/reproduce.py
 ```
 
 Each replay compares its observations to the committed `results.json`, prints
