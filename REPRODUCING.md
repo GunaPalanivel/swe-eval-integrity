@@ -14,6 +14,8 @@ python studies/reward-reconstruction/reproduce.py
 python studies/scoring-unit/reproduce.py
 python studies/incomplete-run/reproduce.py
 python studies/early-stop-bounds/reproduce.py
+python studies/input-boundaries/reproduce.py
+python studies/retry-rows/reproduce.py
 ```
 
 Each replay compares its observations to the committed `results.json`, prints

@@ -35,3 +35,7 @@ jobs:
         run: python studies/incomplete-run/reproduce.py
       - name: Bound an unfinished cohort under both scoring rules
         run: python studies/early-stop-bounds/reproduce.py
+      - name: Compare input consumption before the first complete record
+        run: python studies/input-boundaries/reproduce.py
+      - name: Reconcile retry rows against the expected cases
+        run: python studies/retry-rows/reproduce.py

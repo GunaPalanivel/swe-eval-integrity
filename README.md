@@ -1,7 +1,7 @@
 # SWE Eval Integrity
 
 SWE Eval Integrity tests whether a coding-agent score is supported by the work
-the agent completed. It gives benchmark authors and harness maintainers four
+the agent completed. It gives benchmark authors and harness maintainers six
 offline experiments they can run when reviewing a grader, porting a benchmark
 or interpreting a batch of trials.
 
@@ -13,6 +13,8 @@ or interpreting a batch of trials.
 | Can a successful process leave a measurement missing? | [Inspect a batch after it exits](studies/incomplete-run/README.md). Change one instrument reading and rerun the same collector. | Both processes exit zero. Only the batch with three numeric observations has a mean. |
 | Can you decide an unfinished batch without inventing its mean? | [Bound an early stop](studies/early-stop-bounds/README.md). Apply two rules to the same four outputs and enumerate the missing two. | The possible means span 0 to 1/3 under all-or-nothing scoring and 1/2 to 5/6 under per-requirement scoring. |
 | Can a report give the right score and still have the wrong denominator? | [Reconstruct the reward](studies/reward-reconstruction/README.md) from a fixed catalog and per-case outcomes. | Three of five cases passed. A report claiming six cases with the same score is rejected. |
+| Can a reader return correct records while consuming input too early? | [Measure input pulls](studies/input-boundaries/README.md) on the same multiline CSV stream. | Both correct readers return identical data. One requests two lines before its first record and the other requests 1,002. |
+| Can a retry log change the denominator? | [Select terminal case outcomes](studies/retry-rows/README.md) from the same execution rows. | Two passes appear in seven execution rows and four expected cases. |
 
 These results come from independently authored inputs and deterministic Python
 programs. Each study includes its prediction, controls and saved result.
@@ -23,10 +25,16 @@ python studies/scoring-unit/reproduce.py
 python studies/incomplete-run/reproduce.py
 python studies/early-stop-bounds/reproduce.py
 python studies/reward-reconstruction/reproduce.py
+python studies/input-boundaries/reproduce.py
+python studies/retry-rows/reproduce.py
 python -m unittest discover -s tests -v
 ```
 
 ## Applying the results to agent evaluations
+
+**Before packaging a task**, check whether a standard implementation already
+solves it, whether the inputs identify the answer, and whether a fresh solver
+exhibits the expected failure. [Candidate qualification](methodology/qualifying-candidates.md)
 
 **Before reusing a benchmark**, identify the evaluated revision, what counted
 as a success, and which information the agent received. A change to partial
