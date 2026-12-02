@@ -16,3 +16,21 @@ Record whether the complete values match and how many lines the reader requests
 before returning the first record. This measures requests at the iterator
 boundary on invented inputs. It leaves operating-system read-ahead, memory
 usage and model performance unmeasured.
+
+## Observed result
+
+| Reader | Row-aligned control | Multiline values | Lines requested before first multiline record |
+|---|---|---|---:|
+| Python `csv.reader` | Correct | Correct | 2 of 1,002 |
+| Eager `csv.reader` | Correct | Correct | 1,002 of 1,002 |
+| Parser reset on every line | Correct | Parse error | No record emitted |
+
+Run `python studies/input-boundaries/reproduce.py` from the repository root.
+It compares the observations with [the saved results](results.json).
+The [unit tests](../../tests/test_input_boundaries.py) also check that an
+unfinished quoted field remains an error.
+
+Test the standard API before attributing difficulty to record boundaries.
+If a consumer needs early delivery, define the input boundary where it matters
+and measure pulls there. Checking complete records alone accepts both correct
+readers in this experiment.

@@ -1,0 +1,12 @@
+{
+  "multiline": {
+    "eager": {"all_records_match": true, "lines_before_first_record": 1002},
+    "line_reset": {"all_records_match": false, "lines_before_first_record": null},
+    "standard": {"all_records_match": true, "lines_before_first_record": 2}
+  },
+  "row_aligned": {
+    "eager": {"all_records_match": true, "lines_before_first_record": 2},
+    "line_reset": {"all_records_match": true, "lines_before_first_record": 1},
+    "standard": {"all_records_match": true, "lines_before_first_record": 1}
+  }
+}
