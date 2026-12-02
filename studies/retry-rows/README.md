@@ -15,3 +15,15 @@ the order.
 
 The input is an invented test log and the selection rule is explicit. A runner
 with a different retry or eligibility policy needs its own recorded rule.
+
+## Observed result
+
+Counting execution rows gives **2/7**. Selecting one terminal result per
+planned case gives **2/4** for the same log. Counting rows can push the result
+in either direction, depending on which outcomes are repeated.
+
+Run `python studies/retry-rows/reproduce.py` from the repository root. It
+checks the counts and selected attempt numbers against
+[the saved results](results.json). The [unit tests](../../tests/test_retry_rows.py)
+check selection when the latest attempt fails, shuffled input, and invalid or
+incomplete case identities.

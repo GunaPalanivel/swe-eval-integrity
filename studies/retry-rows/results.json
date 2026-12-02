@@ -1,0 +1,5 @@
+{
+  "raw_rows": {"passed": 2, "total": 7},
+  "selected_cases": {"passed": 2, "total": 4},
+  "terminal_attempt_numbers": {"jay": 2, "lark": 1, "robin": 2, "wren": 2}
+}
