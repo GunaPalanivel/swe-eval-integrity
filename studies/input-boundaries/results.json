@@ -1,12 +1,12 @@
 {
   "multiline": {
-    "eager": {"all_records_match": true, "lines_before_first_record": 1002},
-    "line_reset": {"all_records_match": false, "lines_before_first_record": null},
-    "standard": {"all_records_match": true, "lines_before_first_record": 2}
+    "eager": {"all_records_match": true, "lines_before_first_record": 1002, "parse_error": false},
+    "line_reset": {"all_records_match": false, "lines_before_first_record": null, "parse_error": true},
+    "standard": {"all_records_match": true, "lines_before_first_record": 2, "parse_error": false}
   },
   "row_aligned": {
-    "eager": {"all_records_match": true, "lines_before_first_record": 2},
-    "line_reset": {"all_records_match": true, "lines_before_first_record": 1},
-    "standard": {"all_records_match": true, "lines_before_first_record": 1}
+    "eager": {"all_records_match": true, "lines_before_first_record": 2, "parse_error": false},
+    "line_reset": {"all_records_match": true, "lines_before_first_record": 1, "parse_error": false},
+    "standard": {"all_records_match": true, "lines_before_first_record": 1, "parse_error": false}
   }
 }

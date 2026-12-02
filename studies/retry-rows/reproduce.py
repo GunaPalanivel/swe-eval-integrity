@@ -35,7 +35,8 @@ def reproduce():
         'raw_rows': {'passed': sum(passed for _, _, passed in rows), 'total': len(rows)},
         'selected_cases': {'passed': sum(passed for _, passed in selected.values()),
                            'total': len(cases)},
-        'terminal_attempt_numbers': {case: attempt for case, (attempt, _) in selected.items()},
+        'terminal_outcomes': {case: {'attempt': attempt, 'passed': passed}
+                              for case, (attempt, passed) in selected.items()},
     }
 
 

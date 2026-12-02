@@ -60,8 +60,8 @@ both sides of the proposed boundary and accept every stated valid alternative.
 | --- | --- |
 | [ExpertCrowd-SWE](https://arxiv.org/html/2611.13246v1#S3.SS2) | Pin the repository state, review the engineering request before construction, and calibrate with actual model attempts. |
 | [SWE-bench Pro V2](https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md#hard-51) | Use observed failures to select hard cases. Remove ambiguous tasks. Have a second engineer implement a repaired specification blind. |
-| [RE-Bench](https://arxiv.org/html/2411.15114v2#S3.SS2.SSS3) | Check expert feasibility and room for improvement before interpreting model performance. |
-| [Terminal-Bench 4.1](https://www.tbench.ai/news/terminal-bench-4-1) | Replay preserved outputs for a verifier-only change. Run fresh attempts when changing what the solver sees or can do. |
+| [RE-Bench](https://arxiv.org/html/2411.15114v2#S3.SS5) | Check expert feasibility and room for improvement before interpreting model performance. |
+| [Terminal-Bench 4.1](https://www.tbench.ai/news/terminal-bench-4-1) | Replay preserved outputs for a verifier-only change, as 4.1 did. For solver-facing changes, this guide calls for fresh attempts. |
 
 These practices produce evidence for a decision. A different benchmark's
 score, task inclusion decision or accepted submission does not set the bar

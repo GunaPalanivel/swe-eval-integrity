@@ -15,6 +15,7 @@ class RetryRowTests(unittest.TestCase):
         result = self.study['reproduce']()
         self.assertEqual(result['raw_rows'], {'passed': 2, 'total': 7})
         self.assertEqual(result['selected_cases'], {'passed': 2, 'total': 4})
+        self.assertEqual(result['terminal_outcomes']['wren'], {'attempt': 2, 'passed': True})
 
     def test_attempt_number_decides_selection(self):
         select = self.study['terminal_cases']
@@ -28,3 +29,9 @@ class RetryRowTests(unittest.TestCase):
                              ([('lark', 1, True), ('lark', 1, False)], 'duplicate')):
             with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
                 select({'lark'}, rows)
+
+    def test_rejects_invalid_attempt_number_or_status(self):
+        select = self.study['terminal_cases']
+        for attempt, passed in ((0, True), (True, True), (1, 'passed')):
+            with self.subTest(attempt=attempt, passed=passed), self.assertRaisesRegex(ValueError, 'invalid'):
+                select({'lark'}, [('lark', attempt, passed)])

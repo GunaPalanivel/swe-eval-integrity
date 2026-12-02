@@ -32,16 +32,16 @@ def measure(reader, lines, expected):
 
     first = None
     records = []
+    parse_error = False
     try:
         for record in reader(input_lines()):
             if first is None:
                 first = consumed
             records.append(record)
     except csv.Error:
-        matches = False
-    else:
-        matches = records == expected
-    return {'all_records_match': matches, 'lines_before_first_record': first}
+        parse_error = True
+    return {'all_records_match': not parse_error and records == expected,
+            'lines_before_first_record': first, 'parse_error': parse_error}
 
 
 def reproduce():
