@@ -17,6 +17,11 @@ task measures a useful capability and whether an existing task already measures
 the same outcome. Keep rejected candidates and contradictory evidence. A more
 complicated setup is not evidence of a more meaningful task.
 
+Before investing in a complete package, run the cheapest valid baseline and
+check whether the stated inputs determine the graded output. The
+[candidate qualification guide](qualifying-candidates.md) explains how to
+interpret those controls and a fresh solver's result.
+
 ## 2. Freeze the question and scope
 
 Define the allowed inputs, tools, environment, completion condition, resource

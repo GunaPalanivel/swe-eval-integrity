@@ -2,7 +2,11 @@
 
 A published benchmark can supply a useful engineering problem, an executable
 reference and a measured baseline. Each supports a different claim. When
-selecting a source, identify the claim the next experiment needs.
+selecting a source, identify the claim the next experiment needs. Verify
+downloaded assets against published identities where available. A native
+replay can succeed even if the artifact fails the destination's structure
+check. Log native replay, rescore of archived outputs, and fresh reference
+execution on the port as separate observations.
 
 | Question | What to inspect | What to do when it changes |
 |---|---|---|
@@ -27,4 +31,5 @@ an unstated requirement.
 Keep a record for each submitted revision. A queue status shows progress, a
 stage verdict identifies what was checked, and a final decision belongs to
 the evaluated artifact. Group results by source and revision before counting
-failures. An unresolved attempt has no measured outcome yet.
+failures. An unresolved attempt has no measured outcome yet. Evaluate reuse
+rights and destination eligibility independently of any score or replay.
